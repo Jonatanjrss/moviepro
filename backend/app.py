@@ -14,7 +14,7 @@ app = FastAPI()
 
 app.add_middleware(
     cors.CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://moviepro.srv811494.hstgr.cloud/"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
