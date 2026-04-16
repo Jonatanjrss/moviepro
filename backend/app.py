@@ -1,6 +1,6 @@
-import asyncio
 import json
 from typing import Optional
+from pathlib import Path
 
 from fastapi import Request, FastAPI
 from fastapi.middleware import cors
@@ -20,6 +20,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+Path("static").mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 templates = Jinja2Templates(directory="frontend")
